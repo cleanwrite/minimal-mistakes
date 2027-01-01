@@ -33,7 +33,7 @@
     submit.disabled=true;
     note.textContent='正在验证…';
     try{
-      const res=await fetch('/api/guide',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:input.value}),cache:'no-store',signal:request.signal});
+      const res=await fetch('https://fw-handbook-public.pages.dev/api/read',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:input.value}),cache:'no-store',signal:request.signal});
       if(pending!==request)return;
       if(res.status===403){note.textContent='密码不正确，请重新输入。';input.value='';input.focus();return}
       if(!res.ok)throw Error();

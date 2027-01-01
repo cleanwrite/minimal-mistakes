@@ -8,7 +8,7 @@ layout: journal
 <h1>{{page.title | escape}}</h1>
 <div class="meta"><time>{{ page.date | date: '%Y.%m.%d' }}</time><span>{{page.topic}}</span>
 <button id="fontsize" title="切换正文字号">Aa 字号</button><button id="copy">复制链接</button></div>
-<div class="prose">{{content}}</div>
+<div class="prose">{% if page.locked_guide %}{% include guide-lock.html %}{% else %}{{content}}{% endif %}</div>
 <div class="neighbors">{% if page.previous %}<a href="{{page.previous.url}}">← {{page.previous.title}}</a>{% endif %}{% if page.next %}<a href="{{page.next.url}}">{{page.next.title}} →</a>{% endif %}</div>
 {% if page.protected_note %}{% include gate.html %}{% endif %}
 {% if page.comments and jekyll.environment == 'production' %}{% include comments-providers/giscus.html %}{% endif %}

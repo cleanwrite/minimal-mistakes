@@ -1,26 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://fwblog.de5.net/feed.xml" rel="self" type="application/atom+xml" /><link href="https://fwblog.de5.net/" rel="alternate" type="text/html" /><updated>2027-01-01T21:55:21+08:00</updated><id>https://fwblog.de5.net/feed.xml</id><title type="html">fw’s Blog</title><subtitle>欢迎来到我的个人博客！分享技术、工具与日常</subtitle><author><name>fw</name><email>439109032@qq.com</email></author><entry><title type="html">v2rayN 与 v2rayNG 使用指南</title><link href="https://fwblog.de5.net/v2ray-guide/" rel="alternate" type="text/html" title="v2rayN 与 v2rayNG 使用指南" /><published>2027-01-01T00:00:00+08:00</published><updated>2027-01-01T00:00:00+08:00</updated><id>https://fwblog.de5.net/v2ray-guide</id><content type="html" xml:base="https://fwblog.de5.net/v2ray-guide/"><![CDATA[<section id="privateGuide" aria-label="加密文章">
-  <form id="keyForm">
-    <svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="17" width="26" height="20" rx="5" /><path d="M12 17V11a8 8 0 0 1 16 0v6M20 25v5" /><circle cx="20" cy="25" r="1" /></svg>
-    <strong>这篇文章需要密码</strong>
-    <p>解锁后可阅读图文教程、查看订阅和下载手册。</p>
-    <div><input id="guideInput" type="password" placeholder="输入阅读密码" aria-label="阅读密码" autocomplete="off" maxlength="100" required="" /><button>解锁阅读</button></div>
-    <span role="status" id="lockNote"></span>
-  </form>
-  <button type="button" id="lockAgain" hidden="">重新锁定</button>
-  <div id="articleBody"></div>
-</section>
-<noscript>请开启 JavaScript 后输入密码。</noscript>
-<style>
-#privateGuide [hidden]{display:none!important}
-#keyForm{padding:clamp(20px,4vw,40px);border:1px solid var(--line);background:var(--paper);border-radius:18px;margin:24px 0;font:16px/1.7 system-ui}
-#keyForm svg{display:block;margin-bottom:18px;color:var(--leaf)}
-#keyForm strong{font-size:22px}#keyForm p{font-size:15px;color:var(--mute);margin:5px 0 20px}
-#keyForm div{display:flex;gap:9px;flex-wrap:wrap}#keyForm input{min-width:135px;flex:1;padding:11px 14px;border-radius:10px}
-#keyForm button,#lockAgain{color:var(--paper);background:var(--leaf);padding:12px 20px;font:600 15px system-ui;border-radius:10px}
-#lockAgain{margin:8px 0 16px}#lockNote{display:block;color:var(--accent);font-size:14px}#lockNote:not(:empty){margin-top:14px}
-</style>
-
-<script src="/assets/js/guide-lock.js" defer=""></script>]]></content><author><name>fw</name><email>439109032@qq.com</email></author><category term="Windows" /><category term="Android" /><category term="使用指南" /><summary type="html"><![CDATA[这篇文章需要密码 解锁后可阅读图文教程、查看订阅和下载手册。 解锁阅读 重新锁定 请开启 JavaScript 后输入密码。]]></summary></entry><entry><title type="html">用 alphaTab 做一个吉他谱站</title><link href="https://fwblog.de5.net/guitar-tab-share-site/" rel="alternate" type="text/html" title="用 alphaTab 做一个吉他谱站" /><published>2026-10-03T00:00:00+08:00</published><updated>2026-10-03T00:00:00+08:00</updated><id>https://fwblog.de5.net/guitar-tab-share-site</id><content type="html" xml:base="https://fwblog.de5.net/guitar-tab-share-site/"><![CDATA[<p>做了个吉他谱分享站。GPX 文件能在浏览器里直接渲染成五线谱 + 六线谱，PDF 和图片也能在线看。读谱在浏览器里完成，投稿和管理交给 Cloudflare Worker。</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://fwblog.de5.net/feed.xml" rel="self" type="application/atom+xml" /><link href="https://fwblog.de5.net/" rel="alternate" type="text/html" /><updated>2027-01-02T06:30:12+08:00</updated><id>https://fwblog.de5.net/feed.xml</id><title type="html">fw’s Blog</title><subtitle>欢迎来到我的个人博客！分享技术、工具与日常</subtitle><author><name>fw</name><email>439109032@qq.com</email></author><entry><title type="html">v2rayN 与 v2rayNG 使用指南</title><link href="https://fwblog.de5.net/v2ray-guide/" rel="alternate" type="text/html" title="v2rayN 与 v2rayNG 使用指南" /><published>2027-01-01T00:00:00+08:00</published><updated>2027-01-01T00:00:00+08:00</updated><id>https://fwblog.de5.net/v2ray-guide</id><content type="html" xml:base="https://fwblog.de5.net/v2ray-guide/"><![CDATA[<p>本文已加锁，请在博客原文中输入阅读密码。</p>]]></content><author><name>fw</name><email>439109032@qq.com</email></author><category term="Windows" /><category term="Android" /><category term="使用指南" /><summary type="html"><![CDATA[本文已加锁，请在博客原文中输入阅读密码。]]></summary></entry><entry><title type="html">用 alphaTab 做一个吉他谱站</title><link href="https://fwblog.de5.net/guitar-tab-share-site/" rel="alternate" type="text/html" title="用 alphaTab 做一个吉他谱站" /><published>2026-10-03T00:00:00+08:00</published><updated>2026-10-03T00:00:00+08:00</updated><id>https://fwblog.de5.net/guitar-tab-share-site</id><content type="html" xml:base="https://fwblog.de5.net/guitar-tab-share-site/"><![CDATA[<p>做了个吉他谱分享站。GPX 文件能在浏览器里直接渲染成五线谱 + 六线谱，PDF 和图片也能在线看。读谱在浏览器里完成，投稿和管理交给 Cloudflare Worker。</p>
 
 <p>之前的痛点是 Guitar Pro 文件只能在电脑上看，手机上一堆 .gp5 文件没法预览。alphaTab 正好能解这个 —— 它把 GPX 二进制解析成 SVG，浏览器直接显示。</p>
 
