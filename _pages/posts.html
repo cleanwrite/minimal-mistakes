@@ -1,15 +1,7 @@
 ---
-title: "文章归档"
+layout: journal
+title: 文章归档
 permalink: /posts/
-layout: archive
-author_profile: false
 ---
-
-{% if site.posts.size > 0 %}
-  {{ content }}
-{% else %}
-  <div style="text-align:center;padding:60px 20px;">
-    <h2 style="font-size:1.5rem;margin-bottom:12px;">暂无文章</h2>
-    <p style="opacity:0.6;">博客正在建设中，敬请期待。</p>
-  </div>
-{% endif %}
+<div class="archive"><div class="heading"><small>ARCHIVE / {{ site.posts.size }} 篇</small><h1>文章归档</h1></div>
+{% include notes.html year=true %}</div>

@@ -1,9 +1,9 @@
 main:
   - title: "首页"
     url: /
-  - title: "导航站"
+  - title: "导航"
     url: /links/
-  - title: "文章归档"
+  - title: "归档"
     url: /posts/
   - title: "吉他谱"
     url: https://fwjita.de5.net/

@@ -1,30 +1,18 @@
 ---
-layout: home
-author_profile: true
-entries_layout: list
+layout: journal
 ---
-
-<!-- DeepSeek 峰谷时钟 -->
-<details class="ds-clock-embed">
-  <summary>DeepSeek 峰谷时钟</summary>
-  <div class="ds-clock-embed__inner">
-    <iframe
-      src="https://waynegeng.github.io/ds-price-clock/"
-      loading="lazy"
-      title="DeepSeek 峰谷时钟"
-      sandbox="allow-scripts allow-same-origin allow-popups"
-      referrerpolicy="no-referrer"
-      allow="fullscreen">
-    </iframe>
-  </div>
-  <p class="ds-clock-embed__cite">
-    数据来源: <a href="https://waynegeng.github.io/ds-price-clock/" target="_blank" rel="noopener noreferrer">waynegeng/ds-price-clock</a>
-  </p>
-</details>
-
-<!-- CTA 卡片：吉他谱项目站 -->
-<div class="cta-card">
-  <h3 class="cta-card__title">🎸 吉他谱个人分享站</h3>
-  <p class="cta-card__desc">GPX 在线渲染 · PDF 预览 · 图片画廊 · 全局搜索</p>
-  <a class="cta-card__link" href="https://fwjita.de5.net/" target="_blank" rel="noopener noreferrer">打开吉他谱站 →</a>
-</div>
+<section class="hero"><div>
+<small>FW’S JOURNAL &nbsp; / &nbsp; SINCE 2026</small>
+<h1>你好，我是 <em>fw</em>。</h1>
+<p>记下写代码、折腾工具和弹吉他的日常。</p>
+<div class="intro"><a class="primary" href="#notes">浏览文章 ↓</a><a href="https://github.com/cleanwrite">GitHub ↗</a></div>
+</div></section>
+<div class="columns" id="notes">
+<section><div class="line section-title"><h2>最近更新</h2><a href="/posts/">全部文章 ↗</a></div>
+{% include notes.html %}</section>
+<aside><h2 class="section-title">常用入口</h2>
+<a class="shortcut" href="https://fwjita.de5.net/"><i><svg viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2M9 17a3 2.5 0 1 1-6 0 3 2.5 0 1 1 6 0M21 15a3 2.5 0 1 1-6 0 3 2.5 0 1 1 6 0"/></svg></i><div>吉他谱站<p>在线读谱与练习</p></div>↗</a>
+<a class="shortcut" href="/links/"><i><svg viewBox="0 0 24 24"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M16 8l-2 6-6 2 2-6Z"/></svg></i><div>网站导航<p>常用工具与资源</p></div>→</a>
+<a class="shortcut" href="/ds-clock/"><i><svg viewBox="0 0 24 24"><path d="M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M12 6v6l4 2"/></svg></i><div>DeepSeek 时钟<p>查看峰谷时段</p></div>→</a>
+<a class="shortcut" href="/feed.xml"><i><svg viewBox="0 0 24 24"><path d="M6 18h.1M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg></i><div>RSS 订阅<p>获取新文章</p></div>→</a>
+</aside></div>

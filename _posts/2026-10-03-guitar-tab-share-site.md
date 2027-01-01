@@ -1,12 +1,14 @@
 ---
-layout: single
-title: "吉他谱个人分享站：Vercel + alphaTab"
+layout: entry
+topic: 项目
+summary: "从中文路径到手机预览，记录 Guitar Pro 文件的渲染过程。"
+title: "用 alphaTab 做一个吉他谱站"
 date: 2026-10-03
 comments: true
-tags: [Vercel, alphaTab, 前端, 项目]
+tags: [Cloudflare, alphaTab, 前端, 项目]
 ---
 
-做了个吉他谱分享站。GPX 文件能在浏览器里直接渲染成五线谱 + 六线谱，PDF 和图片也能在线看。纯前端，挂在 Cloudflare Pages 上。
+做了个吉他谱分享站。GPX 文件能在浏览器里直接渲染成五线谱 + 六线谱，PDF 和图片也能在线看。读谱在浏览器里完成，投稿和管理交给 Cloudflare Worker。
 
 之前的痛点是 Guitar Pro 文件只能在电脑上看，手机上一堆 .gp5 文件没法预览。alphaTab 正好能解这个 —— 它把 GPX 二进制解析成 SVG，浏览器直接显示。
 
@@ -16,7 +18,7 @@ tags: [Vercel, alphaTab, 前端, 项目]
 - PDF 在线预览（iframe 嵌入）
 - 图片画廊（带下载按钮）
 - 全局搜索（歌名 + 分类名）
-- 两层导航：分类卡片 → 谱子列表
+- 格式与分类组合筛选、本地收藏和最近打开
 - 多格式切换（同一首有 GPX + PDF + 图片时）
 - 蓝奏云 / 夸克网盘备份链接
 
@@ -54,23 +56,17 @@ api.scoreLoaded.on((score) => {
 });
 {% endhighlight %}
 
-alphaTab 的 CDN 版用 Blob Worker 跑 Web Worker，Cloudflare Pages 静态托管没遇到问题，但保险起见还是关掉了 `useWorkers: false`。
+## 改版记录
 
-## 两层导航
+首页只加载曲库索引和界面。打开 Guitar Pro 文件时，浏览器才加载站内的 alphaTab、乐谱字体和音色库。选择「本地读谱」也可以预览自己电脑上的文件，不会把文件提交到曲库。
 
-一级是分类卡片（按艺术家或风格），二级是标签筛选。数据全部前台 JSON 渲染，没有后端接口。分类卡片用 CSS Grid 自适应，手机端自动变成单列。
+练习室提供 24 种和弦指法、节拍器和爬格子练习。想慢练一段谱子，可以先把播放速度调到 0.75 倍，再逐渐加速。
 
 ## 部署
 
-Vercel 连 GitHub 仓库，自动识别静态站点，git push 后自动上线。
+前端和曲库保存在同一个 GitHub 仓库，投稿由 Worker 写入，站点更新后再显示在列表里。
 
 项目地址：[https://github.com/cleanwrite/fwjita-share](https://github.com/cleanwrite/fwjita-share)
 
 线上地址：[https://fwjita.de5.net](https://fwjita.de5.net)
 
-<div style="background:linear-gradient(135deg,rgba(224,123,57,.15),rgba(224,123,57,.05));border:2px solid rgba(224,123,57,.3);border-radius:16px;padding:28px 32px;margin:32px 0;text-align:center;">
-  <p style="font-size:1.3rem;font-weight:700;margin:0 0 8px;">🎸 吉他谱个人分享站</p>
-  <p style="opacity:.7;font-size:.9rem;margin:0 0 18px;">GPX · PDF · 图片 · 全局搜索 · 纯前端零后端</p>
-  <a href="https://fwjita.de5.net/" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:14px 36px;background:#e07b39;color:#fff;border-radius:10px;text-decoration:none;font-weight:600;font-size:1.05rem;transition:all .2s;box-shadow:0 4px 16px rgba(224,123,57,.3);">打开吉他谱站 →</a>
-  <p style="margin:14px 0 0;font-size:.75rem;opacity:.5;"><a href="https://github.com/cleanwrite/fwjita-share" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://fwjita.de5.net/" target="_blank" rel="noopener noreferrer">在线访问</a></p>
-</div>

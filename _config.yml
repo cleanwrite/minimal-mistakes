@@ -1,5 +1,4 @@
 # theme                 : "minimal-mistakes-jekyll"
-remote_theme           : "mmistakes/minimal-mistakes@4.28.0"
 minimal_mistakes_skin    : "neko"
 
 # Site Settings
@@ -7,7 +6,7 @@ locale                 : "zh-CN"
 direction              : 
 title                  : "fw's Blog"
 title_separator        : "-"
-subtitle               : "我草，还是github上的项目好用"
+subtitle                 : "技术、工具与吉他"
 name                   : "fw"
 description            : "欢迎来到我的个人博客！分享技术、工具与日常"
 url                    : https://fwblog.de5.net
@@ -128,6 +127,9 @@ include:
   - .htaccess
   - _pages
 exclude:
+  - wrangler.jsonc
+  - staticman.yml
+  - screenshot*.png
   - "*.sublime-project"
   - "*.sublime-workspace"
   - vendor
@@ -135,6 +137,11 @@ exclude:
   - .bundle
   - .jekyll-assets-cache
   - .sass-cache
+  - assets/js/lunr
+  - assets/js/main.min.js
+  - assets/js/main.min.js.map
+  - assets/css/main.scss
+  - assets/css/custom.scss
   - assets/js/plugins
   - assets/js/_main.js
   - assets/js/vendor
@@ -213,7 +220,6 @@ plugins:
   - jekyll-sitemap
   - jekyll-feed
   - jekyll-include-cache
-  - jekyll-remote-theme
 
 
 # Archives
@@ -236,7 +242,7 @@ defaults:
       path: ""
       type: posts
     values:
-      layout: single
+      layout: entry
       author_profile: true
       read_time: true
       show_date: true
