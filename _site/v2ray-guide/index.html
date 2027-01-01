@@ -30,13 +30,15 @@
 <h1>v2rayN 与 v2rayNG 使用指南</h1>
 <div class="meta"><time>2027.01.01</time><span>指南</span>
 <button id="fontsize" title="切换正文字号">Aa 字号</button><button id="copy">复制链接</button></div>
-<div class="prose"><p>手机用 <strong>v2rayNG</strong>，Windows 电脑用 <strong>v2rayN</strong>。请用订阅一，复制完整网址即可。手机长按文字也能复制，电脑可选中整行按 Ctrl+C。</p>
+<div class="prose"><p>手机用 <strong>v2rayNG</strong>，Windows 电脑用 <strong>v2rayN</strong>。任选一条公开订阅，复制完整网址。手机长按文字也能复制，电脑可选中整行按 Ctrl+C。</p>
 
 <div class="linksbox" id="public-guides">
 <strong>公开订阅</strong>
 <div id="guide-items" role="status">正在读取两条公开地址…</div>
 <a href="https://fw-handbook-public.pages.dev/resources.pdf">下载图文手册（PDF，含完整网址）</a>
 </div>
+
+<p><strong>以前用过订阅二？</strong> 打开「订阅分组设置」，编辑原分组，把网址替换为上面的订阅二，保存后点「更新订阅」。看到 1 条配置就表示导入成功。订阅一不用改。</p>
 
 <h2 id="01安装包下载">01　安装包下载</h2>
 
@@ -62,7 +64,7 @@
 <ol>
   <li>把 ZIP 完整解压到自己有写入权限的文件夹。打开文件夹中的 <code class="language-plaintext highlighter-rouge">v2rayN.exe</code>，不要在压缩包预览窗口中运行。</li>
   <li>打开「订阅分组」的设置，新增分组。给它起一个好记的名字，在地址栏粘贴页面顶部的一条公开订阅网址，保存。</li>
-  <li>选中刚建的分组，执行「更新订阅」。确认列表出现配置，并查看更新日志与时间。如果只有一条配置，使用「从剪贴板导入」即可。</li>
+  <li>选中刚建的分组，执行「更新订阅」。确认列表出现配置，并查看更新日志与时间。订阅二只包含 1 条配置，保留订阅分组即可。</li>
   <li>选中一条配置，设为活动配置。按需启用系统代理，访问你有权使用的网站检查连接。结束使用时，先清除客户端设置的系统代理，再退出程序。</li>
 </ol>
 
@@ -103,15 +105,28 @@
   catch{const range=document.createRange();range.selectNodeContents(a);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);button.textContent='请手动复制'}
   setTimeout(()=>button.textContent='复制',2500);
  });
- fetch('https://fw-handbook-public.pages.dev/resources.json',{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.json()).then(items=>{
-  if(!Array.isArray(items)||items.length!==2||!items.every((item,i)=>new URL(item).origin===['https://blogfw.cc.cd','https://fvvblog.us.ci'][i]))throw Error();
-  box.replaceChildren();
+ const source=new URL('https://fw-handbook-public.pages.dev/resources-v2.json');
+ const abort=new AbortController();
+ const timeout=setTimeout(()=>abort.abort(),12000);
+ fetch(source,{signal:abort.signal,cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'})
+ .then(r=>{if(!r.ok)throw Error();return r.json()})
+ .then(items=>{
+  if(!Array.isArray(items)||items.length!==2)throw Error();
+  const origins=['https://blogfw.cc.cd',source.origin];
+  const names=['订阅一 · 主订阅','订阅二 · CFnew 备用'];
+  const cards=document.createDocumentFragment();
   items.forEach((url,i)=>{
+   const destination=new URL(url);
+   if(destination.origin!==origins[i]||destination.username||destination.password||destination.hash)throw Error();
    const row=document.createElement('div'),a=document.createElement('a'),button=document.createElement('button');
    row.className='address';a.href=url;a.rel='noreferrer';a.textContent=url;button.type='button';button.textContent='复制';
-   row.append(a,button);box.append(i?'订阅二 · 旧入口暂不可用（404）':'订阅一 · 主订阅',row);
+   button.setAttribute('aria-label','复制'+names[i]);
+   row.append(a,button);cards.append(names[i],row);
   });
- }).catch(()=>box.textContent='地址读取失败，请刷新或打开下方手册，在第一页复制。');
+  box.replaceChildren(cards);
+ })
+ .catch(()=>box.textContent='地址读取失败，请刷新或打开下方手册，在第一页复制。')
+ .finally(()=>clearTimeout(timeout));
 })();
 </script>
 
