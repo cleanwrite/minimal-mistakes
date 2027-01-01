@@ -127,6 +127,8 @@ include:
   - .htaccess
   - _pages
 exclude:
+  - blog-worker.js
+  - tools
   - wrangler.jsonc
   - staticman.yml
   - screenshot*.png

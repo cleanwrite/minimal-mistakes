@@ -32,61 +32,17 @@
     <span class="zxy-tag">等级：HIGH</span>
   </div>
 
-  <div id="vip-gate" class="zxy-gate">
-    <h3>🔒 鉴权验证</h3>
-    <p>请输入访问密钥</p>
-    <div class="zxy-input-row">
-      <input type="password" id="pwd-input" placeholder="输入密钥..." autocomplete="off">
-      <button id="pwd-btn">验证</button>
-    </div>
-    <p id="pwd-error" class="zxy-error">❌ 密钥不正确</p>
-  </div>
+  <section class="vip-gate" id="vip-gate">
+<h3>附加内容</h3>
+<form class="vip-gate__form">
+<input type="password" placeholder="输入邀请码" aria-label="邀请码" required autocomplete="off">
+<button id="verify-btn">验证</button>
+</form>
+<p role="status"></p>
+</section>
+<script src="/assets/js/reader.js" defer></script>
 
-  <div id="vip-content" class="zxy-locked">
-    <div class="zxy-status">
-      <span class="zxy-dot"></span>
-      <span id="vip-status-text">RESTRICTED (等待准入)</span>
-    </div>
-  </div>
 </div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
-<script>
-(function(){
-  var hash = "c4d038b4bed09fdb1471ef51ec3a32cd";
-  var input = document.getElementById('pwd-input');
-  var btn = document.getElementById('pwd-btn');
-  var err = document.getElementById('pwd-error');
-  var gate = document.getElementById('vip-gate');
-  var content = document.getElementById('vip-content');
-  var statusText = document.getElementById('vip-status-text');
-  var dot = document.querySelector('.zxy-dot');
-
-  function unlock(){
-    gate.style.display = 'none';
-    content.classList.remove('zxy-locked');
-    content.classList.add('zxy-unlocked');
-    statusText.textContent = "GRANTED (已准入)";
-    dot.classList.add('active');
-  }
-
-  function lock(){
-    err.style.display = 'block';
-    input.value = '';
-    input.focus();
-  }
-
-  function verify(){
-    var code = input.value.trim();
-    if(!code) return;
-    if(CryptoJS.MD5(code).toString() === hash){ unlock(); }
-    else { lock(); }
-  }
-
-  btn.addEventListener('click', verify);
-  input.addEventListener('keydown', function(e){ if(e.key==='Enter') verify(); });
-})();
-</script>
 </main>
 <footer class="wrap foot"><span>© 2026–2027 fw</span><a href="https://github.com/cleanwrite">GitHub ↗</a><a href="mailto:439109032@qq.com">联系</a><a href="/feed.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer>
 <dialog id="finder" aria-label="搜索文章">
