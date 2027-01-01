@@ -2,4 +2,4 @@
 layout: null
 sitemap: false
 ---
-[{% for post in site.posts %}{"url":{{post.url | jsonify}},"title":{{post.title | jsonify}},"topic":{{post.topic | jsonify}},"tags":{{post.tags | jsonify}},"text":{% if post.protected_note %}{{post.summary | jsonify}}{% else %}{{post.content | strip_html | normalize_whitespace | jsonify}}{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}]
+[{% for post in site.posts %}{"url":{{post.url | jsonify}},"title":{{post.title | jsonify}},"topic":{{post.topic | jsonify}},"tags":{{post.tags | jsonify}},"text":{% if post.protected_note or post.locked_guide %}{{post.summary | jsonify}}{% else %}{{post.content | strip_html | normalize_whitespace | jsonify}}{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}]
