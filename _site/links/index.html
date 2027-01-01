@@ -10,9 +10,41 @@
 <meta property="og:image" content="https://fwblog.de5.net/assets/images/lake.webp">
 <link rel="icon" href="/assets/images/mark.svg">
 <link rel="alternate" type="application/atom+xml" title="订阅文章" href="/feed.xml">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('journal-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch{}</script>
-<link rel="stylesheet" href="/assets/css/journal.css">
-<script src="/assets/js/journal.js" defer></script>
+<script>
+(() => {
+  const key='fw-theme-v1', root=document.documentElement;
+  const media=matchMedia('(prefers-color-scheme: dark)');
+  let mode='system';
+  try{mode=localStorage.getItem(key)||'system'}catch{}
+  const themeNames={system:'跟随系统',light:'明亮',dark:'黑暗'};
+  function render(){
+    if(!Object.hasOwn(themeNames,mode))mode='system';
+    root.dataset.theme=mode==='system'?(media.matches?'dark':'light'):mode;
+    const select=document.getElementById('themeMode');
+    if(select){
+      select.value=mode;
+      select.title='外观 · '+themeNames[mode];
+      const label=document.getElementById('themeSymbol');
+      if(label)label.textContent={system:'◐',light:'☀',dark:'☾'}[mode];
+    }
+  }
+  render();
+  if(media.addEventListener)media.addEventListener('change',render);
+  else media.addListener(render);
+  window.addEventListener('storage',e=>{if(e.key===key||e.key===null){mode=e.newValue||'system';render()}});
+  document.addEventListener('DOMContentLoaded',()=>{
+    render();
+    const select=document.getElementById('themeMode');
+    if(select)select.onchange=()=>{
+      mode=select.value;render();
+      try{localStorage.setItem(key,mode)}catch{}
+    };
+  });
+})();
+
+</script>
+<link rel="stylesheet" href="/assets/css/journal.css?v=3">
+<script src="/assets/js/journal.js?v=3" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">跳到正文</a>
@@ -21,7 +53,7 @@
 <nav aria-label="主导航"><a href="/" >首页</a><a href="/links/" aria-current="page">导航</a><a href="/posts/" >归档</a><a href="https://fwjita.de5.net/" >吉他谱 ↗</a></nav>
 <div class="actions">
 <button id="find" aria-label="搜索文章" title="搜索文章 (Ctrl K)"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
-<button id="theme" aria-label="切换明暗主题" title="切换明暗主题"><svg viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z"/></svg></button>
+<label class="themePicker"><span id="themeSymbol" aria-hidden="true">◐</span><select id="themeMode" aria-label="外观模式"><option value="system">跟随系统</option><option value="light">明亮</option><option value="dark">黑暗</option></select></label>
 </div></div></header>
 <main class="wrap" id="main"><div class="heading"><small>BOOKMARKS</small><h1>常用导航</h1><input id="filter" type="search" aria-label="筛选网站" placeholder="搜索网站、用途或分类"><p id="matches" role="status"></p></div>
 <nav class="cat-bar" id="catBar">

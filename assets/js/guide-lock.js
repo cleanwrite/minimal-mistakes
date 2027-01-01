@@ -60,6 +60,30 @@
         const url=resource(data.photos[i],i===0?'image/png':'image/jpeg');
         img.src=url;img.parentElement.href=url;img.parentElement.target='_blank';img.parentElement.rel='noopener';
       });
+      const downloads=document.createElement('nav');
+      downloads.className='quick-downloads';
+      downloads.setAttribute('aria-label','客户端下载');
+      for(const [platform,repo,key] of [['Android','v2rayNG','android'],['Windows','v2rayN','windows']]){
+        const source=lookup('a[href="https://github.com/2dust/'+repo+'/releases/latest"]');
+        if(!source)continue;
+        const link=document.createElement('a');
+        link.href=source.href;
+        link.rel='noopener noreferrer';
+        link.target='_blank';
+        let provider='官方发布页';
+        if(data.mirrors?.[key]){
+          try{
+            const url=new URL(data.mirrors[key]);
+            if(url.protocol==='https:'&&!url.username&&!url.password){
+              link.href=url.href;
+              provider='蓝奏云下载';
+            }
+          }catch{}
+        }
+        link.textContent=platform+' · '+provider+' ↗';
+        downloads.append(link);
+      }
+      if(downloads.childElementCount)content.prepend(downloads);
       article.replaceChildren(content);
       input.value=note.textContent='';
       form.hidden=true;$('lockAgain').hidden=false;

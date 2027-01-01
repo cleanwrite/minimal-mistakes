@@ -2,11 +2,6 @@
 const $ = s => document.querySelector(s);
 const all = s => [...document.querySelectorAll(s)];
 const save = (k,v) => {try {localStorage.setItem(k,v)}catch{}};
-const root=document.documentElement;
-$('#theme').onclick=()=>{
-  root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
-  save('journal-theme',root.dataset.theme);
-};
 let posts;
 const dialog=$('#finder');
 async function find(){
