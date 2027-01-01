@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>fw · 写作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f0;color:#173f3b;font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif}header,.bar,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{height:auto;padding:21px 4%;border-bottom:1px solid #c7d5cf}b{font:italic bold 26px Georgia,serif;margin-right:auto}main{width:min(1350px,92%);margin:34px auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:5%}button,input,textarea{color:inherit;font:inherit;border:1px solid #d2dbd5;border-radius:9px;background:#fffefa;padding:9px 13px}button{cursor:pointer}button:disabled{opacity:.6}button:hover,button.active{background:#e0eee3}.primary{color:white;background:#154e46;border:0}.primary:hover{background:#9c4727}input,textarea{width:100%;min-width:0}input:focus,textarea:focus{outline:2px solid #449182}#title{font-size:26px;font-weight:700}.line>label{flex:1;min-width:130px}label{display:block;margin-bottom:13px}small,label{font-size:13px;color:#526960}label input{display:block;font-size:15px;color:#163932;margin-top:5px}textarea{resize:vertical;min-height:48vh;line-height:1.95;margin-top:10px;padding:18px;font-size:16px}#status{color:#99491e}aside button{text-align:left;width:100%;margin:4px 0;overflow-wrap:anywhere}aside h2{font-size:16px;margin-top:25px}aside small{display:block}#preview{padding:22px;border-radius:12px;background:white;overflow-wrap:anywhere;min-height:48vh}#preview p{white-space:pre-wrap}#preview h2{color:#99491e}.bar button{padding:5px 12px}#count{margin-left:auto}footer{margin:18px 0;color:#536860;font-size:13px}@media(max-width:720px){main{grid-template-columns:100%;gap:18px}aside{max-height:205px;overflow:auto}}
+</style></head>
+<body><header><b>fw / 写作台</b><span role="status" id="status"></span><button id="save">保存草稿</button><button id="publish" class="primary">发布到博客 ↗</button></header>
+<main><aside><button id="new">＋ 新文章</button><h2>文章列表</h2><div id="posts"></div></aside>
+<section><label>标题<input id="title" placeholder="给文章起个标题"></label>
+<div class="line"><label>栏目<input id="topic" value="随笔"></label><label>网址短名<input id="slug" placeholder="例如 my-first-post"></label></div>
+<label>摘要<input id="summary" placeholder="在首页和归档中显示"></label>
+<div class="bar"><button data-insert="## ">小标题</button><button data-insert="**">加粗</button><button data-insert="- ">列表</button><button data-insert="[">链接</button><button id="toggle">阅读预览</button><small id="count"></small></div>
+<textarea id="body" placeholder="用 Markdown 写下正文…" aria-label="文章正文"></textarea><article hidden id="preview"></article>
+<footer>草稿只保存在这台电脑。发布会把文章源码提交到公开仓库。不要填写账号密码、订阅或私密链接。预览仅展示基础格式。</footer></section></main>
+<script>
+const key=location.hash.slice(1),$=id=>document.getElementById(id);
+history.replaceState(null,'','/');
+let current={},dirty=false,timer,busy=false;
+const fields=['title','topic','summary','slug','body'];
+const status=t=>$('status').textContent=t;
+function snapshot(){return {...current,...Object.fromEntries(fields.map(k=>[k,$(k).value]))}}
+async function api(path,data={}){
+ const r=await fetch('/'+path,{method:'POST',headers:{'Content-Type':'application/json','X-Studio':key},body:JSON.stringify(data)});
+ const d=await r.json();if(!r.ok)throw Error(d.error||'请重新启动写作台');return d;
+}
+async function save(){
+ clearTimeout(timer);const saved=snapshot();
+ await api('draft',saved);
+ if(JSON.stringify(snapshot())===JSON.stringify(saved)){dirty=false;status('草稿已存到本机')}
+}
+async function load(file){
+ if(busy)return;
+ if(dirty)await save();
+ const original=file?await api('load',{file}):{topic:'随笔'};
+ const draft=await api('draft',{file,action:'read'});
+ const use=draft&&confirm('检测到本机草稿，恢复草稿吗？');
+ const data=use?draft:original;
+ current={file,revision:data.revision};dirty=false;status(use?'已恢复草稿':'');
+ fields.forEach(k=>$(k).value=data[k]||'');
+ $('slug').disabled=!!file;
+ if(file)$('slug').value=file.slice(11,-3);
+ $('body').hidden=false;$('preview').hidden=true;$('toggle').textContent='阅读预览';
+ updateCount();
+}
+function updateCount(){$('count').textContent=$('body').value.replace(/\s/g,'').length+' 字'}
+function change(){dirty=true;clearTimeout(timer);updateCount();status('编辑中');timer=setTimeout(()=>save().catch(e=>status(e.message)),1500)}
+fields.forEach(k=>$(k).oninput=change);
+$('save').onclick=()=>save().catch(e=>status(e.message));
+$('new').onclick=()=>load().catch(e=>status(e.message));
+$('toggle').onclick=()=>{
+ const p=$('preview');p.hidden=!p.hidden;$('body').hidden=!p.hidden;
+ $('toggle').textContent=p.hidden?'阅读预览':'继续编辑';
+ p.replaceChildren();
+ for(const line of [$('title').value,...$('body').value.split('\n')]){
+   const tag=!p.childNodes.length?'h1':line.startsWith('## ')?'h2':line.startsWith('### ')?'h3':'p';
+   const el=document.createElement(tag);
+   el.textContent=line.replace(/^#+ /,'').replace(/\*\*/g,'').replace(/^- /,'• ');
+   p.append(el);
+ }
+};
+document.querySelectorAll('[data-insert]').forEach(btn=>btn.onclick=()=>{
+ const field=$('body'),start=field.selectionStart,end=field.selectionEnd;
+ const marker=btn.dataset.insert;
+ if(field.hidden)$('toggle').click();
+ field.setRangeText(marker+field.value.slice(start,end)+(marker==='**'?'**':marker==='['?'](https://)':''),start,end,'end');
+ field.focus();change()
+});
+async function list(){
+ $('posts').replaceChildren();
+ for(const item of await api('list')){
+   const b=document.createElement('button');b.textContent=item.title;
+   const d=document.createElement('small');d.textContent=item.file.slice(0,10);b.append(d);
+   b.onclick=()=>load(item.file).catch(e=>status(e.message));$('posts').append(b)
+ }
+}
+$('publish').onclick=async()=>{
+ if(!confirm('将文章和源码公开发布到 GitHub，确认已检查隐私内容？'))return;
+ busy=true;$('publish').disabled=true;
+ try{
+   await save();
+   fields.forEach(k=>$(k).readOnly=true);
+   status('正在同步和发布…');
+   const result=await api('publish',snapshot());
+   await api('draft',{file:current.file,action:'clear'});
+   busy=false;await list();await load(result.file);status('已推送，等待网站自动更新')
+ }catch(e){status(e.message)}
+ finally{busy=false;$('publish').disabled=false;fields.forEach(k=>$(k).readOnly=false)}
+};
+window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();$('save').click()}});
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+list().then(()=>load()).catch(e=>status(e.message));
+</script></body></html>
