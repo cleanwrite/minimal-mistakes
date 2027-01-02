@@ -167,3 +167,28 @@ if($('.prose')){
     pre.before(btn);
   });
 }
+
+if($('#seeField')){
+  const full=$('#landscape');
+  $('#seeField').onclick=()=>{
+    const img=full.querySelector('img');
+    if(!img.hasAttribute('src'))img.src='/assets/images/wall.webp';
+    full.showModal();
+  };
+  full.querySelector('button').onclick=()=>full.close();
+  const toggle=$('#petalToggle');
+  function wind(off){
+    document.documentElement.classList.toggle('still',off);
+    toggle.setAttribute('aria-pressed',String(!off));
+    toggle.querySelector('span').textContent=off?'花瓣关':'花瓣开';
+  }
+  let off=false;
+  try{off=localStorage.getItem('fw-still')==='1'}catch{}
+  wind(off);
+  toggle.onclick=()=>{off=!off;wind(off);save('fw-still',off?'1':'0')};
+  [6,17,30,41,59,69,78,89,98,105].forEach((x,i)=>{
+    const petal=document.createElement('i');
+    petal.style.cssText='--left:'+x+'%;--delay:-'+(i*7%19)+'s;--time:'+(14+i*3%8)+'s';
+    $('#field').append(petal);
+  });
+}

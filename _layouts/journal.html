@@ -44,10 +44,11 @@
 })();
 
 </script>
-<link rel="stylesheet" href="/assets/css/journal.css?v=5">
-<script src="/assets/js/journal.js?v=4" defer></script>
+<link rel="stylesheet" href="/assets/css/journal.css?v=6">
+<script src="/assets/js/journal.js?v=5" defer></script>
 </head>
-<body id="top">
+<body id="top"{% if page.url == '/' %} class="home"{% endif %}>
+<div id="field" aria-hidden="true"></div>
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-head"><div class="wrap bar">
 <a class="brand" href="/" aria-label="fw 的博客首页">fw<span>.</span></a>
@@ -58,7 +59,7 @@
 <label class="themePicker"><span id="themeSymbol" aria-hidden="true">◐</span><select id="themeMode" aria-label="外观模式"><option value="system">跟随系统</option><option value="light">明亮</option><option value="dark">黑暗</option></select></label>
 </div></div></header>
 <main class="wrap" id="main">{{ content }}</main>
-<footer class="wrap foot"><span>© {{ site.footer.since }}–{{ site.time | date: '%Y' }} fw</span><a href="https://github.com/cleanwrite">GitHub ↗</a><a href="mailto:{{ site.author.email }}">联系</a><a href="/feed.xml">RSS</a><a href="#top">回到顶部 ↑</a></footer>
+<footer class="wrap foot">{% include roofline.html %}<span>© {{ site.footer.since }}–{{ site.time | date: '%Y' }} fw</span><a href="https://github.com/cleanwrite">GitHub ↗</a><a href="mailto:{{ site.author.email }}">联系</a><a href="/feed.xml">RSS</a><a href="#top">回到顶部 ↑</a>{% if page.url == "/" %}<small class="artCredit">风见幽香 · 雾雨魔理沙　<a href="https://touhou-project.news/guideline/" rel="external">东方 Project 非官方二次创作 ↗</a>　原作 © 上海爱丽丝幻乐团</small>{% endif %}</footer>
 <dialog id="finder" aria-label="搜索文章">
 <div class="line"><input type="search" id="query" placeholder="搜索标题、标签或正文" aria-label="搜索文章" autofocus><button aria-label="关闭" id="dismiss">×</button></div>
 <div id="results" aria-live="polite"></div>
