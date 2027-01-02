@@ -94,3 +94,22 @@ dialog,.vip-gate,.link-card,input{border:1px solid var(--line);border-radius:8px
 }
 @media(max-width:560px){.columns aside{display:block}}
 @media(max-width:360px){.hello svg{display:none}.hello{max-width:44%}.bar{gap:7px}}
+/* Reading and keyboard states */
+.skip{z-index:5}
+#finder{border-radius:12px;padding:18px 22px;box-shadow:0 24px 75px #08152a22}
+#finder #query{border:0;border-radius:0;background:transparent;padding:11px 0;border-bottom:2px solid var(--leaf)}
+#finder #query:focus{outline:none}
+#results a:focus-visible,#results a:hover{background:var(--tint);color:var(--ink)}
+#results a{padding-inline:9px}
+#progress{accent-color:var(--accent)}
+.prose a:hover,.neighbors a:hover{color:var(--ink);text-decoration-thickness:2px}
+.prose blockquote{border-left:3px solid var(--accent);margin:1.5em 0;padding:0 1.15em;color:var(--mute)}
+::selection{background:#a7c9ff;color:#112749}
+@media(prefers-reduced-motion:no-preference){
+ .go,.shortcut svg{transition:transform .18s ease-out}
+ .note:hover .go,.note:focus-visible .go{transform:translateX(4px)}
+ .shortcut:hover svg{transform:translateY(-2px)}
+ #finder[open]{animation:open-finder .16s ease-out}
+ @keyframes open-finder{from{opacity:0;transform:translateY(-6px)}}
+}
+@media(prefers-reduced-motion:reduce){a,button{transition:none}}

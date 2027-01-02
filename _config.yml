@@ -127,6 +127,7 @@ include:
   - .htaccess
   - _pages
 exclude:
+  - DESIGN.md
   - blog-worker.js
   - tools
   - wrangler.jsonc
