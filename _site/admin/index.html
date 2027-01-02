@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="same-origin">
 <title>写作台 · fw</title><link rel="icon" href="/assets/images/mark.svg">
-<link rel="stylesheet" href="/admin/studio.css?v=1"><script type="module" src="/admin/studio.js?v=1"></script>
+<link rel="stylesheet" href="/admin/studio.css?v=2"><script type="module" src="/admin/studio.js?v=2"></script>
 </head>
 <body>
 <section id="gate">
@@ -17,6 +17,8 @@
 <div class="spacer"></div><a href="/" target="_blank" rel="noopener">博客 ↗</a><button id="logout">退出</button></header>
 <section id="library" class="page">
 <div class="heading"><div><small>LIBRARY　/　01</small><h1>文章管理</h1></div><button id="new" class="primary">＋ 写文章</button></div>
+<div id="drive" hidden><div><small>QUICK ACCESS　 /　私人入口</small><h2>蓝奏云网盘</h2></div>
+<div class="spacer"></div><button id="copyDrive" type="button"></button><a id="driveOpen" target="_blank" rel="noreferrer noopener">打开网盘 ↗</a></div>
 <div class="row"><div id="tabs"></div><div class="spacer"></div><input id="query" type="search" placeholder="按标题、标签或网址查找" aria-label="查找文章"><select id="topicFilter" aria-label="栏目"></select></div>
 <div id="list"></div>
 </section>
@@ -64,6 +66,11 @@
 <label>正文字号（15–22）<input name="fontsize" type="number" min="15" max="22"></label><label>首页文章数（1–100）<input name="limit" type="number" min="1" max="100"></label>
 <div id="toggles" class="row wide"></div></fieldset>
 </form>
+<form id="driveForm"><fieldset><legend>网盘快捷入口</legend>
+<label>仅管理员可见的地址<input type="url" autocomplete="off" id="driveUrl" placeholder="https://"></label>
+<label>提取码<input id="driveCode" autocomplete="off" maxlength="80"></label>
+<div class="wide"><button>保存网盘入口</button></div>
+</fieldset></form>
 <form id="security"><fieldset><legend>安全</legend>
 <p id="initial" class="wide">当前仍在使用初始管理密码，建议现在更换。</p>
 <label class="wide">当前管理密码<input type="password" autocomplete="current-password" id="old" required></label>

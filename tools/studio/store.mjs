@@ -145,7 +145,14 @@ export class BlogStudio extends DurableObject {
         this.log('修改密码，退出全部设备')
         return {ok:true}
       }
-      if(name==='state')return {posts:this.listing(),settings:this.config(),version:this.get('version')||0,initial:!this.get('auth'),logs:this.q('SELECT * FROM audit ORDER BY id DESC LIMIT 40')}
+      if(name==='bookmark'){
+        const url=clean(input.url,1024),code=clean(input.code,80)
+        if(url&&(!url.startsWith('https://')||!linkOK(url)))fail('请填写完整的 HTTPS 链接')
+        if(url)new URL(url)
+        this.set('bookmark',{url,code:url?code:''});this.log('修改网盘快捷入口')
+        return {bookmark:this.get('bookmark')}
+      }
+      if(name==='state')return {bookmark:this.get('bookmark'),posts:this.listing(),settings:this.config(),version:this.get('version')||0,initial:!this.get('auth'),logs:this.q('SELECT * FROM audit ORDER BY id DESC LIMIT 40')}
       if(name==='settings'){
         if(input.version!==(this.get('version')||0))fail('其他窗口已修改站点设置，请刷新后重试',409)
         const next=settings(input.settings);this.set('settings',next);this.set('version',now);this.log('站点设置')

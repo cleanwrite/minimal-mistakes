@@ -72,3 +72,10 @@ header button,header a{font-size:13px;padding:6px}header>a:not(.logo){display:no
 }
 @media(max-width:380px){header button{font-size:12px;padding:5px 4px}.top button,.top select{font-size:11px;padding:6px 4px}}
 @media(prefers-reduced-motion:no-preference){button{transition:background .16s,color .16s}.page,#props{animation:enter .18s ease-out}@keyframes enter{from{opacity:.4;transform:translateY(5px)}}}
+
+#drive{background:linear-gradient(115deg,#142f59,#275c94);color:#fffcf2;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 26px;margin-bottom:28px;border-radius:16px}
+#drive small{color:#c2dafa;font-size:11px}#drive h2{font-size:23px;margin-top:4px}
+#drive button{background:#ffffff12;color:#fff;border-color:#ffffff61}
+#driveOpen{padding:9px 18px;border-radius:10px;background:#ffda85;color:#25344b;font-weight:bold}
+#driveOpen:hover{background:#ffedbf}
+@media(max-width:660px){#drive{gap:10px;padding:16px}#drive div:first-child{width:100%}#drive .spacer{display:none}#drive button,#drive a{padding:8px;font-size:13px}}

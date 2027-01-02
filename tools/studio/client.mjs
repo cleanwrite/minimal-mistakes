@@ -30,7 +30,23 @@ const mode=()=>{
   $('preview').hidden=$('mode').value==='write';$('editor').hidden=$('mode').value==='preview'
   if(editor)editor.requestMeasure()
 }
+function showDrive(){
+  const {url='',code=''}=state.bookmark||{}
+  $('drive').hidden=!url;$('driveOpen').href=url
+  $('copyDrive').hidden=!code;$('copyDrive').textContent='复制提取码 · '+code
+  $('driveUrl').value=url;$('driveCode').value=code
+}
+click('copyDrive',async()=>{
+  try{await navigator.clipboard.writeText(state.bookmark.code);say('已复制提取码')}
+  catch{say('提取码为 '+state.bookmark.code)}
+})
+$('driveForm').onsubmit=async e=>{
+  e.preventDefault()
+  const data=await api('bookmark',{url:$('driveUrl').value,code:$('driveCode').value})
+  state.bookmark=data.bookmark;showDrive();say('网盘入口已更新')
+}
 function fillSettings(){
+  showDrive()
   for(const [k,v] of Object.entries(state.settings)){
     let el=$('config').elements.namedItem(k)
     if(el)write(el,v)
