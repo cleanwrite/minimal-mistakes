@@ -4,10 +4,10 @@
 {% if year != before %}<h2 class="year">{{year}}</h2>{% assign before = year %}{% endif %}
 {% endif %}
 <a class="note" href="{{post.url}}">
-<div class="thumb pic-{{post.slug}}"></div>
+<time datetime="{{ post.date | date: '%Y-%m-%d' }}"><span>{{ post.date | date: '%m.%d' }}</span>{{ post.date | date: '%Y' }}</time>
 <div class="info">
-<div class="meta"><time>{{ post.date | date: '%Y.%m.%d' }}</time><span>{{post.topic | default: "手记"}}</span>{% if post.protected_note %}<svg viewBox="0 0 24 24" aria-label="含邀请码内容"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>{% endif %}</div>
+<div class="meta"><span>{{post.topic | default: "手记"}}</span>{% if post.protected_note or post.locked_guide %}<svg viewBox="0 0 24 24" aria-label="含加锁内容"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>{% endif %}</div>
 <h3>{{post.title | escape}}</h3>
 <p>{{post.summary | default: post.excerpt | strip_html | truncate: 70 | escape}}</p>
-</div><span class="go">↗</span></a>
+</div><span class="go" aria-hidden="true">→</span></a>
 {% endfor %}

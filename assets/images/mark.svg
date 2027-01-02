@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-<circle cx="24" cy="24" r="23" fill="#114e48"/><circle cx="30" cy="15" r="6" fill="#ff9861"/>
-<path d="M5 32 18 14l10 14 5-6 10 11-10-6-5 6-10-12Z" fill="#fff7e4"/>
-<path d="M14 36q10-4 20 0-11-1-20 0" fill="#fff7e4"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="13" fill="#244fa3"/>
+<text x="6" y="43" fill="#fffaf0" font-size="39" font-family="Georgia,serif" font-weight="bold" font-style="italic" letter-spacing="-3">fw</text>
+<circle cx="53" cy="40" r="3.5" fill="#ffbb57"/></svg>

@@ -9,7 +9,6 @@
 <meta name="description" content="{{ page.summary | default: site.description | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
-<meta property="og:image" content="{{ '/assets/images/lake.webp' | absolute_url }}">
 <link rel="icon" href="/assets/images/mark.svg">
 <link rel="alternate" type="application/atom+xml" title="订阅文章" href="/feed.xml">
 <script>
@@ -45,13 +44,14 @@
 })();
 
 </script>
-<link rel="stylesheet" href="/assets/css/journal.css?v=3">
-<script src="/assets/js/journal.js?v=3" defer></script>
+<link rel="stylesheet" href="/assets/css/journal.css?v=4">
+<script src="/assets/js/journal.js?v=4" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">跳到正文</a>
 <header class="site-head"><div class="wrap bar">
-<a class="brand" href="/"><img width="36" height="36" src="/assets/images/mark.svg" alt="">fw’s Blog</a>
+<a class="brand" href="/" aria-label="fw 的博客首页">fw<span>.</span></a>
+<div class="hello"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><span id="holidayGreeting">欢迎来坐坐。</span></div>
 <nav aria-label="主导航">{% for item in site.data.navigation.main %}<a href="{{ item.url }}" {% if page.url == item.url %}aria-current="page"{% endif %}>{{ item.title }}{% if item.url contains 'https:' %} ↗{% endif %}</a>{% endfor %}</nav>
 <div class="actions">
 <button id="find" aria-label="搜索文章" title="搜索文章 (Ctrl K)"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
