@@ -125,6 +125,7 @@ footer:
 # Reading Files
 include:
   - .htaccess
+  - _headers
   - _pages
 exclude:
   - DESIGN.md

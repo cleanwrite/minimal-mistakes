@@ -1,0 +1,61 @@
+[
+  {
+    "slug": "1",
+    "title": "测试密码锁文章",
+    "summary": "用邀请码测试文章的附加内容。",
+    "topic": "实验",
+    "tags": [],
+    "date": "2026-06-19",
+    "special": "extra",
+    "body": ""
+  },
+  {
+    "slug": "jingmo",
+    "title": "静默无声",
+    "summary": "一个静默音频播放程序，以及它的下载方式。",
+    "topic": "工具",
+    "tags": [],
+    "date": "2026-06-20",
+    "special": "extra",
+    "body": "### 正文部分\n一个静默音频播放程序。\n\n这是通过博客提供的分享内容，如需获取更多资源，请使用验证码解锁下方区域。"
+  },
+  {
+    "slug": "hpn",
+    "title": "技术文件讨论指导",
+    "summary": "旧说明已归档，请使用新版指南。",
+    "topic": "技术",
+    "tags": [],
+    "date": "2026-08-15",
+    "special": "extra",
+    "body": "这篇旧说明已归档。请阅读 [新版客户端使用指南](/v2ray-guide/)，其中包含官方下载入口、分组管理和故障排查。旧版地址不再维护。"
+  },
+  {
+    "slug": "guitar-tab-share-site",
+    "title": "用 alphaTab 做一个吉他谱站",
+    "summary": "从中文路径到手机预览，记录 Guitar Pro 文件的渲染过程。",
+    "topic": "项目",
+    "tags": [
+      "Cloudflare",
+      "alphaTab",
+      "前端",
+      "项目"
+    ],
+    "date": "2026-10-03",
+    "special": "",
+    "body": "做了个吉他谱分享站。GPX 文件能在浏览器里直接渲染成五线谱 + 六线谱，PDF 和图片也能在线看。读谱在浏览器里完成，投稿和管理交给 Cloudflare Worker。\n\n之前的痛点是 Guitar Pro 文件只能在电脑上看，手机上一堆 .gp5 文件没法预览。alphaTab 正好能解这个 —— 它把 GPX 二进制解析成 SVG，浏览器直接显示。\n\n## 功能\n\n- GPX 乐谱渲染 + 播放（alphaTab 解析 Guitar Pro 3-8）\n- PDF 在线预览（iframe 嵌入）\n- 图片画廊（带下载按钮）\n- 全局搜索（歌名 + 分类名）\n- 格式与分类组合筛选、本地收藏和最近打开\n- 多格式切换（同一首有 GPX + PDF + 图片时）\n- 蓝奏云 / 夸克网盘备份链接\n\n## 几个坑\n\n### alphaTab 1.8 load() 变了\n\n旧版是回调模式 `api.load(data, success, error)`，1.8 改成同步返回 boolean。之前一直报错，翻源码才发现签名变了：\n\n```javascript\nconst uint8 = new Uint8Array(buffer);\nconst success = api.load(uint8);\n```\n\n### 中文路径\n\n`fetch` 直接拿中文文件名会 404。需要对路径逐段编码：\n\n```javascript\nfunction encodeAssetPath(path) {\n  return path.split('/').map(s => encodeURIComponent(s)).join('/');\n}\n```\n\n### stylesheet 某些 Map 是 undefined\n\n某些 GP5 文件解析后 `score.stylesheet.perTrackMultiBarRest` 不初始化，渲染时调用 `.has()` 报 `Cannot read properties of undefined`。在 `scoreLoaded` 事件里补上：\n\n```javascript\napi.scoreLoaded.on((score) => {\n  const ss = score.stylesheet;\n  if (!ss.perTrackMultiBarRest) ss.perTrackMultiBarRest = new Map();\n  if (!ss.perTrackDisplayTuning) ss.perTrackDisplayTuning = new Map();\n  if (!ss.perTrackChordDiagramsOnTop) ss.perTrackChordDiagramsOnTop = new Map();\n});\n```\n\n## 改版记录\n\n首页只加载曲库索引和界面。打开 Guitar Pro 文件时，浏览器才加载站内的 alphaTab、乐谱字体和音色库。选择「本地读谱」也可以预览自己电脑上的文件，不会把文件提交到曲库。\n\n练习室提供 24 种和弦指法、节拍器和爬格子练习。想慢练一段谱子，可以先把播放速度调到 0.75 倍，再逐渐加速。\n\n## 部署\n\n前端和曲库保存在同一个 GitHub 仓库，投稿由 Worker 写入，站点更新后再显示在列表里。\n\n项目地址：[https://github.com/cleanwrite/fwjita-share](https://github.com/cleanwrite/fwjita-share)\n\n线上地址：[https://fwjita.de5.net](https://fwjita.de5.net)"
+  },
+  {
+    "slug": "v2ray-guide",
+    "title": "v2rayN 与 v2rayNG 使用指南",
+    "summary": "本文已加锁，输入阅读密码后可查看完整图文指南。",
+    "topic": "指南",
+    "tags": [
+      "Windows",
+      "Android",
+      "使用指南"
+    ],
+    "date": "2027-01-01",
+    "special": "guide",
+    "body": "本文已加锁，请在博客原文中输入阅读密码。"
+  }
+]

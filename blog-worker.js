@@ -1,8 +1,10 @@
 // Only public site files are served by the asset binding. Keep extra resources in Worker secrets.
+import { serveBlog } from './tools/studio/pages.mjs';
+export { BlogStudio } from './tools/studio/store.mjs';
 export default {
   async fetch(request, env) {
     const path = new URL(request.url).pathname;
-    if (!path.startsWith('/api/')) return env.ASSETS.fetch(request);
+    if (path !== '/api/reader') return serveBlog(request, env);
     const json = (result, status=200) => Response.json(result, {
       status, headers: {'Cache-Control':'private, no-store'}
     });

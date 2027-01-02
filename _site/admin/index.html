@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="same-origin">
+<title>写作台 · fw</title><link rel="icon" href="/assets/images/mark.svg">
+<link rel="stylesheet" href="/admin/studio.css?v=1"><script type="module" src="/admin/studio.js?v=1"></script>
+</head>
+<body>
+<section id="gate">
+<form id="login"><small>FW　/　JOURNAL</small><h1>写作台<span>。</span></h1>
+<label>管理密码<input id="password" type="password" autocomplete="current-password" required autofocus placeholder="输入管理密码"></label>
+<button class="primary">登录写作台　→</button><a href="/">← 回到博客</a></form></section>
+<main id="studio" hidden>
+<header><a class="logo" href="/" target="_blank" rel="noopener">fw<span>.</span></a><nav>
+<button id="home">文章</button><button id="options">站点设置</button><button id="activity">操作记录</button></nav>
+<div class="spacer"></div><a href="/" target="_blank" rel="noopener">博客 ↗</a><button id="logout">退出</button></header>
+<section id="library" class="page">
+<div class="heading"><div><small>LIBRARY　/　01</small><h1>文章管理</h1></div><button id="new" class="primary">＋ 写文章</button></div>
+<div class="row"><div id="tabs"></div><div class="spacer"></div><input id="query" type="search" placeholder="按标题、标签或网址查找" aria-label="查找文章"><select id="topicFilter" aria-label="栏目"></select></div>
+<div id="list"></div>
+</section>
+<section id="writer" hidden>
+<div class="row top"><button id="back">← 列表</button><span role="status" id="saveState"></span><div class="spacer"></div>
+<select aria-label="编辑视图" id="mode"><option value="split">双栏对照</option><option value="write">专注写作</option><option value="preview">阅读预览</option></select>
+<button id="details">发布设置</button><button id="save">存草稿</button><button id="publish" class="primary">发布 ↗</button></div>
+<div id="work">
+<div id="desk">
+<input id="title" maxlength="160" placeholder="文章标题" aria-label="文章标题">
+<div id="tools" role="toolbar" aria-label="Markdown 格式"></div>
+<div id="panes"><div id="editor"></div><article id="preview" class="prose"></article></div>
+<div class="row status"><span id="count"></span><div class="spacer"></div><button id="import">导入 .md</button><button id="download">导出 .md</button><button id="full">全屏</button></div>
+</div>
+<aside id="props">
+<div class="row"><b>发布设置</b><div class="spacer"></div><button id="closeProps" aria-label="收起发布设置">×</button></div>
+<label>网址标识<input id="slug" pattern="[a-z0-9][a-z0-9-]*" maxlength="69" placeholder="首次保存后固定，留空自动生成"></label>
+<label>文章日期<input id="date" type="date"></label>
+<label>栏目<input id="topic" list="topics" maxlength="36" placeholder="手记"></label><datalist id="topics"></datalist>
+<label>标签<input id="tags" placeholder="逗号分隔"></label>
+<label>公开摘要<textarea rows="3" id="summary" maxlength="360" placeholder="首页与 RSS 显示的内容"></textarea></label>
+<label><input id="pin" type="checkbox"> 首页置顶</label>
+<label><input id="comments" type="checkbox"> 允许评论</label>
+<label><input id="locked" type="checkbox"> 正文加锁</label>
+<label id="readBox" hidden>阅读密码<input id="readPassword" type="password" autocomplete="new-password" maxlength="128" placeholder="留空沿用原密码"></label>
+<p id="special"></p>
+<label>版本记录<select id="versions"></select></label><button id="revert">载入为草稿</button>
+</aside></div>
+<input type="file" hidden id="mdFile" accept=".md,.markdown,.txt"><input type="file" hidden id="picture" accept="image/jpeg,image/png,image/webp,image/gif">
+</section>
+<section id="settings" class="page" hidden>
+<div class="heading"><div><small>SETTINGS　/　02</small><h1>站点设置</h1></div><button form="config" class="primary">保存站点设置</button></div>
+<form id="config">
+<fieldset><legend>品牌与首页</legend>
+<label>网站名称<input name="site" required maxlength="60"></label><label>左上角标识<input name="brand" required maxlength="12"></label>
+<label>首页标题<input name="heading" required maxlength="20"></label><label>站点公告<input name="notice" maxlength="120" placeholder="留空不显示"></label>
+<label class="wide">个人简介<textarea name="bio" rows="3" maxlength="300"></textarea></label>
+<label>文章区标题<input name="latest"></label><label>侧栏标题<input name="sidebar"></label>
+<label>联系邮箱<input name="email" type="email" required></label><label>GitHub 链接<input name="github" type="url" required></label>
+</fieldset>
+<fieldset><legend>导航与常用入口</legend><label class="wide">顶部导航 · 每行填写 名称 | 地址<textarea name="nav" rows="5" required></textarea></label>
+<label class="wide">侧栏快捷入口 · 每行填写 名称 | 地址 | 描述<textarea name="links" rows="5" required></textarea></label></fieldset>
+<fieldset><legend>外观与阅读</legend>
+<label>明亮模式强调色<input type="color" name="accent"></label><label>深色模式强调色<input type="color" name="night"></label>
+<label>正文字号（15–22）<input name="fontsize" type="number" min="15" max="22"></label><label>首页文章数（1–100）<input name="limit" type="number" min="1" max="100"></label>
+<div id="toggles" class="row wide"></div></fieldset>
+</form>
+<form id="security"><fieldset><legend>安全</legend>
+<p id="initial" class="wide">当前仍在使用初始管理密码，建议现在更换。</p>
+<label class="wide">当前管理密码<input type="password" autocomplete="current-password" id="old" required></label>
+<label>新密码 · 至少 10 位<input type="password" autocomplete="new-password" id="next" required minlength="10" maxlength="128"></label>
+<label>再次输入新密码<input type="password" autocomplete="new-password" id="confirm" required minlength="10" maxlength="128"></label>
+<div class="wide"><button class="primary">修改密码并退出所有设备</button></div>
+</fieldset></form>
+<fieldset><legend>数据导出</legend><div class="wide"><p>下载文章、草稿和站点设置。导出文件含加锁文章正文，请妥善保存。图片文件、密码和独立阅读服务的内容不在导出范围内。</p>
+<button id="backup">导出 JSON</button></div></fieldset>
+</section>
+<section id="logs" class="page" hidden><small>ACTIVITY　/　03</small><h1>操作记录</h1><div id="logRows"></div></section>
+</main>
+<div id="toast" role="status" hidden></div>
+</body></html>
